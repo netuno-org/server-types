@@ -65,13 +65,18 @@ export declare namespace com.itextpdf.layout.properties {
 	export type VerticalAlignment = any;
 }
 export declare namespace com.mongodb.client.model {
+	export type CountOptions = any;
 	export type DeleteOptions = any;
+	export type DropCollectionOptions = any;
+	export type EstimatedDocumentCountOptions = any;
+	export type FindOneAndDeleteOptions = any;
 	export type FindOneAndReplaceOptions = any;
 	export type FindOneAndUpdateOptions = any;
 	export type InsertManyOptions = any;
 	export type InsertOneOptions = any;
 	export type ReplaceOptions = any;
 	export type UpdateOptions = any;
+	export type TextSearchOptions = any;
 }
 export declare namespace com.openai.client {
 	export type OpenAIClient = any;
@@ -190,7 +195,6 @@ export declare namespace java.util {
 	export type Comparator = any;
 	export type Spliterator = any;
 	export type Random = any;
-	export type List = any;
 	export type Locale = any;
 	export type GregorianCalendar = any;
 	export type TimeZone = any;
@@ -205,6 +209,9 @@ export declare namespace java.util.function {
 	export type BiConsumer = any;
 	export type Consumer = any;
 	export type UnaryOperator = any;
+}
+export declare namespace java.util.regex {
+	export type Pattern = any;
 }
 export declare namespace javax.crypto {
 	export type SecretKey = any;
@@ -333,6 +340,9 @@ export declare namespace org.netuno.tritao.resource {
 	export type Exec$Functions$Metric = any;
 	export type MCP$MCPMiddleware = any;
 	export type Setup$RunResult = any;
+}
+export declare namespace org.netuno.tritao.resource.mongo {
+	export type MongoIndexes = any;
 }
 export declare namespace org.w3c.dom {
 	export type Document = any;

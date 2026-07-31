@@ -50,6 +50,9 @@ interface RemoteResponse {
 	getHeader: {
 		(): Values;
 	}
+	getHost: {
+		(): string;
+	}
 	getJSON: {
 		(): Values;
 	}
@@ -65,11 +68,18 @@ interface RemoteResponse {
 	getStatusCode: {
 		(): int;
 	}
+	getTime: {
+		(): long;
+	}
 	getURL: {
 		(): string;
 	}
 	header: {
 		(): Values;
+	}
+	host: {
+		(): string;
+		(host: string): org.netuno.psamata.net.Remote$Response;
 	}
 	isForm: {
 		(): boolean;
@@ -122,6 +132,9 @@ interface RemoteResponse {
 	setHeader: {
 		(header: Values): RemoteResponse;
 	}
+	setHost: {
+		(host: string): org.netuno.psamata.net.Remote$Response;
+	}
 	setMethod: {
 		(method: string): RemoteResponse;
 	}
@@ -134,11 +147,18 @@ interface RemoteResponse {
 	setStatusCode: {
 		(statusCode: int): RemoteResponse;
 	}
+	setTime: {
+		(time: long): RemoteResponse;
+	}
 	setURL: {
 		(url: string): org.netuno.psamata.net.Remote$Response;
 	}
 	statusCode: {
 		(): int;
+	}
+	time: {
+		(): long;
+		(time: long): RemoteResponse;
 	}
 	url: {
 		(): string;

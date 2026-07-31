@@ -1,7 +1,6 @@
-import {java} from '../types';
+import {org} from '../types';
 import RemoteResponse from '../objects/RemoteResponse';
 import Values from '../objects/Values';
-import DataSchema from '../objects/DataSchema';
 
 interface Remote {
 	acceptJSON: {
@@ -28,17 +27,17 @@ interface Remote {
 	delete: {
 		(): RemoteResponse;
 		(url: string): RemoteResponse;
-		(url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(url: string, data: java.util.Map): RemoteResponse;
 		(url: string, data: Values): RemoteResponse;
-		(data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(data: java.util.Map): RemoteResponse;
 		(data: Values): RemoteResponse;
 	}
 	get: {
 		(): RemoteResponse;
 		(url: string): RemoteResponse;
-		(url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(url: string, data: java.util.Map): RemoteResponse;
 		(url: string, data: Values): RemoteResponse;
-		(data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(data: java.util.Map): RemoteResponse;
 		(data: Values): RemoteResponse;
 	}
 	getAuthorization: {
@@ -66,7 +65,7 @@ interface Remote {
 		(): Values;
 	}
 	getHostAddress: {
-		(host: string): string;
+		(host: string): org.netuno.psamata.net.Remote$Response;
 	}
 	getQS: {
 		(): Values;
@@ -96,7 +95,7 @@ interface Remote {
 		(): string;
 	}
 	hostAddress: {
-		(host: string): string;
+		(host: string): org.netuno.psamata.net.Remote$Response;
 	}
 	init: {
 		(): Remote;
@@ -127,38 +126,38 @@ interface Remote {
 	json: {
 		(method: string, url: string): RemoteResponse;
 		(method: string, url: string, data: string): RemoteResponse;
-		(method: string, url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(method: string, url: string, data: java.util.Map): RemoteResponse;
 		(method: string, url: string, data: Values): RemoteResponse;
 	}
 	patch: {
 		(): RemoteResponse;
 		(url: string): RemoteResponse;
-		(url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(url: string, data: java.util.Map): RemoteResponse;
 		(url: string, data: Values): RemoteResponse;
-		(data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(data: java.util.Map): RemoteResponse;
 		(data: Values): RemoteResponse;
 	}
 	ping: {
-		(host: string): boolean;
-		(host: string, timeout: int): boolean;
+		(host: string): org.netuno.psamata.net.Remote$Response;
+		(host: string, timeout: int): org.netuno.psamata.net.Remote$Response;
 	}
 	portListening: {
-		(host: string, port: int): boolean;
+		(host: string, port: int): org.netuno.psamata.net.Remote$Response;
 	}
 	post: {
 		(): RemoteResponse;
 		(url: string): RemoteResponse;
-		(url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(url: string, data: java.util.Map): RemoteResponse;
 		(url: string, data: Values): RemoteResponse;
-		(data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(data: java.util.Map): RemoteResponse;
 		(data: Values): RemoteResponse;
 	}
 	put: {
 		(): RemoteResponse;
 		(url: string): RemoteResponse;
-		(url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(url: string, data: java.util.Map): RemoteResponse;
 		(url: string, data: Values): RemoteResponse;
-		(data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(data: java.util.Map): RemoteResponse;
 		(data: Values): RemoteResponse;
 	}
 	setAlwaysBodyData: {
@@ -230,21 +229,21 @@ interface Remote {
 	submit: {
 		(method: string, url: string): RemoteResponse;
 		(method: string, url: string, data: string): RemoteResponse;
-		(method: string, url: string, querystring: Values | DataSchema | java.util.Map): RemoteResponse;
-		(method: string, url: string, querystring: Values | DataSchema | java.util.Map, contentType: string, data: string): RemoteResponse;
+		(method: string, url: string, querystring: java.util.Map): RemoteResponse;
+		(method: string, url: string, querystring: java.util.Map, contentType: string, data: string): RemoteResponse;
 		(method: string, url: string, querystring: Values): RemoteResponse;
 		(method: string, url: string, querystring: Values, contentType: string, data: string): RemoteResponse;
 	}
 	submitForm: {
-		(method: string, url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(method: string, url: string, data: java.util.Map): RemoteResponse;
 		(method: string, url: string, data: Values): RemoteResponse;
-		(method: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(method: string, data: java.util.Map): RemoteResponse;
 		(method: string, data: Values): RemoteResponse;
 	}
 	submitJSON: {
-		(method: string, url: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(method: string, url: string, data: java.util.Map): RemoteResponse;
 		(method: string, url: string, data: Values): RemoteResponse;
-		(method: string, data: Values | DataSchema | java.util.Map): RemoteResponse;
+		(method: string, data: java.util.Map): RemoteResponse;
 		(method: string, data: Values): RemoteResponse;
 	}
 }

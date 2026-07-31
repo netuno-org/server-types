@@ -12,8 +12,17 @@ interface MongoFindIterable {
 		(consumer: java.util.function.Consumer): MongoFindIterable;
 		(func: org.graalvm.polyglot.Value): MongoFindIterable;
 	}
+	hint: {
+		(hint: org.bson.conversions.Bson): MongoFindIterable;
+	}
 	limit: {
 		(limit: int): MongoFindIterable;
+	}
+	max: {
+		(max: org.bson.conversions.Bson): MongoFindIterable;
+	}
+	min: {
+		(min: org.bson.conversions.Bson): MongoFindIterable;
 	}
 	projection: {
 		(sort: org.bson.conversions.Bson): MongoFindIterable;

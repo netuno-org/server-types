@@ -1,6 +1,5 @@
-import {com, java} from '../types';
+import {com} from '../types';
 import Values from '../objects/Values';
-import DataSchema from '../objects/DataSchema';
 
 interface Firebase {
 	active: {
@@ -35,10 +34,10 @@ interface Firebase {
 		(ref: com.google.firebase.database.DatabaseReference, data: java.util.List): void;
 		(ref: com.google.firebase.database.DatabaseReference, data: Values): void;
 		(path: string, uid: string, data: java.util.List): void;
-		(path: string, uid: string, data: Values | DataSchema | java.util.Map): void;
+		(path: string, uid: string, data: java.util.Map): void;
 		(path: string, uid: string, data: Values): void;
 		(path: string, data: java.util.List): void;
-		(path: string, data: Values | DataSchema | java.util.Map): void;
+		(path: string, data: java.util.Map): void;
 		(path: string, data: Values): void;
 	}
 }

@@ -16,7 +16,7 @@ interface Val {
 		(): Values;
 		(obj: Values | DataSchema | java.lang.Iterable): Values;
 		(obj: java.lang.Object): Values;
-		(obj: Values | DataSchema | java.util.Map): Values;
+		(obj: java.util.Map): Values;
 	}
 	is: {
 		(obj: java.lang.Object): boolean;
@@ -28,8 +28,8 @@ interface Val {
 	}
 	map: {
 		(): Values;
-		(values: java.lang.Object): Values | DataSchema | java.util.Map;
-		(values: Values): Values | DataSchema | java.util.Map;
+		(values: java.lang.Object): java.util.Map;
+		(values: Values): java.util.Map;
 	}
 	persistent: {
 		(): Values;
@@ -49,8 +49,8 @@ interface Val {
 		(values: Values): java.util.List;
 	}
 	toMap: {
-		(values: java.lang.Object): Values | DataSchema | java.util.Map;
-		(values: Values): Values | DataSchema | java.util.Map;
+		(values: java.lang.Object): java.util.Map;
+		(values: Values): java.util.Map;
 	}
 }
 declare const _val: Val;

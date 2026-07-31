@@ -1,7 +1,6 @@
 import {java, org} from '../types';
 import XLSPosition from '../objects/XLSPosition';
 import Values from '../objects/Values';
-import DataSchema from '../objects/DataSchema';
 import File from '../objects/File';
 import InputStream from '../objects/InputStream';
 import OutputStream from '../objects/OutputStream';
@@ -17,7 +16,7 @@ interface XLS {
 		(rowIndex: int, colIndex: int, data: java.util.List, vertical: boolean): XLSPosition;
 		(rowIndex: int, colIndex: int, data: Values): XLSPosition;
 		(rowIndex: int, colIndex: int, data: Values, vertical: boolean): XLSPosition;
-		(config: Values | DataSchema | java.util.Map, data: java.util.List): XLSPosition;
+		(config: java.util.Map, data: java.util.List): XLSPosition;
 		(sheet: org.apache.poi.ss.usermodel.Sheet, rowIndex: int, colIndex: int, data: java.util.List): XLSPosition;
 		(sheet: org.apache.poi.ss.usermodel.Sheet, rowIndex: int, colIndex: int, data: java.util.List, vertical: boolean): XLSPosition;
 		(sheet: org.apache.poi.ss.usermodel.Sheet, rowIndex: int, colIndex: int, data: Values): XLSPosition;
@@ -154,11 +153,11 @@ interface XLS {
 		(storage: typeof _storage): void;
 	}
 	setCellData: {
-		(row: int, col: int, data: Values | DataSchema | java.util.Map): XLS;
+		(row: int, col: int, data: java.util.Map): XLS;
 		(row: int, col: int, data: Values): XLS;
-		(cell: org.apache.poi.ss.usermodel.Cell, data: Values | DataSchema | java.util.Map): XLS;
+		(cell: org.apache.poi.ss.usermodel.Cell, data: java.util.Map): XLS;
 		(cell: org.apache.poi.ss.usermodel.Cell, data: Values): XLS;
-		(sheet: org.apache.poi.ss.usermodel.Sheet, row: int, col: int, data: Values | DataSchema | java.util.Map): XLS;
+		(sheet: org.apache.poi.ss.usermodel.Sheet, row: int, col: int, data: java.util.Map): XLS;
 		(sheet: org.apache.poi.ss.usermodel.Sheet, row: int, col: int, data: Values): XLS;
 	}
 	sheet: {

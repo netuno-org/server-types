@@ -3,7 +3,6 @@ import InputStream from '../objects/InputStream';
 import File from '../objects/File';
 import OutputStream from '../objects/OutputStream';
 import Values from '../objects/Values';
-import DataSchema from '../objects/DataSchema';
 import _storage from './storage';
 
 interface Out {
@@ -49,7 +48,7 @@ interface Out {
 		(Values: java.lang.Object): Out;
 		(String: string): Out;
 		(Values: Values[]): Out;
-		(Values: Values | DataSchema | java.util.Map): Out;
+		(Values: java.util.Map): Out;
 		(Values: Values): Out;
 	}
 	jsonHTMLEscape: {

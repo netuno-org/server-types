@@ -1,11 +1,11 @@
-import {} from '../types';
+import {java} from '../types';
 
 interface Group {
-	getColumn: {
-		(): string;
+	getColumns: {
+		(): java.lang.String[];
 	}
-	setColumn: {
-		(column: string): Group;
+	setColumns: {
+		(column: java.lang.String[]): Group;
 	}
 }
 export default Group;

@@ -8,6 +8,9 @@ interface Mongo {
 	close: {
 		(): void;
 	}
+	countOptions: {
+		(): com.mongodb.client.model.CountOptions;
+	}
 	database: {
 		(name: string): MongoDatabase;
 	}
@@ -20,14 +23,26 @@ interface Mongo {
 	document: {
 		(): org.bson.Document;
 	}
+	dropCollectionOptions: {
+		(): com.mongodb.client.model.DropCollectionOptions;
+	}
+	estimatedDocumentCountOptions: {
+		(): com.mongodb.client.model.EstimatedDocumentCountOptions;
+	}
 	filters: {
 		(): MongoFilters;
+	}
+	findOneAndDeleteOptions: {
+		(): com.mongodb.client.model.FindOneAndDeleteOptions;
 	}
 	findOneAndReplaceOptions: {
 		(): com.mongodb.client.model.FindOneAndReplaceOptions;
 	}
 	findOneAndUpdateOptions: {
 		(): com.mongodb.client.model.FindOneAndUpdateOptions;
+	}
+	indexes: {
+		(): org.netuno.tritao.resource.mongo.MongoIndexes;
 	}
 	init: {
 		(): Mongo;
@@ -41,6 +56,9 @@ interface Mongo {
 	}
 	replaceOptions: {
 		(): com.mongodb.client.model.ReplaceOptions;
+	}
+	textSearchOptions: {
+		(): com.mongodb.client.model.TextSearchOptions;
 	}
 	updateOptions: {
 		(): com.mongodb.client.model.UpdateOptions;

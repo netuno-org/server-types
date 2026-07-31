@@ -53,6 +53,9 @@ interface SMTP {
 	getHTML: {
 		(): string;
 	}
+	getKey: {
+		(): string;
+	}
 	getMultipartSubtype: {
 		(): string;
 	}
@@ -82,6 +85,9 @@ interface SMTP {
 	}
 	isEnabled: {
 		(): boolean;
+	}
+	key: {
+		(): string;
 	}
 	mail: {
 		(): org.netuno.psamata.mail.Mail;

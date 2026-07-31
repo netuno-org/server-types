@@ -3,7 +3,6 @@ import Values from '../objects/Values';
 import DBBatch from '../objects/DBBatch';
 import CheckExists from '../objects/CheckExists';
 import Column from '../objects/Column';
-import DataSchema from '../objects/DataSchema';
 import Operation from '../objects/Operation';
 import Where from '../objects/Where';
 import Index from '../objects/Index';
@@ -40,11 +39,11 @@ interface DB {
 	delete: {
 		(table: string, id: int): int;
 		(table: string, uid: string): int;
-		(table: string, data: Values | DataSchema | java.util.Map): int;
+		(table: string, data: java.util.Map): int;
 		(table: string, data: Values): int;
 	}
 	deleteIfExists: {
-		(table: string, data: Values | DataSchema | java.util.Map): boolean;
+		(table: string, data: java.util.Map): boolean;
 		(table: string, data: Values): boolean;
 	}
 	deleteMany: {
@@ -100,11 +99,11 @@ interface DB {
 		(key: string): DB;
 	}
 	insert: {
-		(table: string, data: Values | DataSchema | java.util.Map): int;
+		(table: string, data: java.util.Map): int;
 		(table: string, data: Values): int;
 	}
 	insertIfNotExists: {
-		(table: string, data: Values | DataSchema | java.util.Map): int;
+		(table: string, data: java.util.Map): int;
 		(table: string, data: Values): int;
 	}
 	insertMany: {
@@ -186,14 +185,14 @@ interface DB {
 		(data: string): string;
 	}
 	save: {
-		(table: string, uid: int, data: Values | DataSchema | java.util.Map): int;
+		(table: string, uid: int, data: java.util.Map): int;
 		(table: string, uid: int, data: Values): int;
-		(table: string, uid: string, data: Values | DataSchema | java.util.Map): int;
+		(table: string, uid: string, data: java.util.Map): int;
 		(table: string, uid: string, data: Values): int;
 	}
 	search: {
-		(table: string, data: Values | DataSchema | java.util.Map): DBSearchResult;
-		(table: string, data: Values | DataSchema | java.util.Map, wildcards: boolean): DBSearchResult;
+		(table: string, data: java.util.Map): DBSearchResult;
+		(table: string, data: java.util.Map, wildcards: boolean): DBSearchResult;
 		(table: string, data: Values): DBSearchResult;
 		(table: string, data: Values, wildcards: boolean): DBSearchResult;
 	}
@@ -201,7 +200,7 @@ interface DB {
 		(): Sequence;
 	}
 	store: {
-		(table: string, data: Values | DataSchema | java.util.Map): int;
+		(table: string, data: java.util.Map): int;
 		(table: string, data: Values): int;
 	}
 	table: {
@@ -241,11 +240,11 @@ interface DB {
 		(text: string): string;
 	}
 	update: {
-		(table: string, id: int, data: Values | DataSchema | java.util.Map): int;
+		(table: string, id: int, data: java.util.Map): int;
 		(table: string, id: int, data: Values): int;
-		(table: string, uid: string, data: Values | DataSchema | java.util.Map): int;
+		(table: string, uid: string, data: java.util.Map): int;
 		(table: string, uid: string, data: Values): int;
-		(table: string, data: Values | DataSchema | java.util.Map): int;
+		(table: string, data: java.util.Map): int;
 		(table: string, data: Values): int;
 	}
 	updateMany: {

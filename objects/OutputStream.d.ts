@@ -158,12 +158,12 @@ interface OutputStream {
 		(v: short): OutputStream;
 	}
 	writeToFile: {
-		(bytes: byte[], path: java.io.File, append: boolean): void;
-		(bytes: byte[], path: string, append: boolean): void;
-		(bytes: byte[], path: java.nio.file.Path, append: boolean): void;
-		(content: string, path: java.io.File, append: boolean): void;
-		(content: string, path: string, append: boolean): void;
-		(content: string, path: java.nio.file.Path, append: boolean): void;
+		(bytes: byte[], path: java.io.File, append: boolean): int;
+		(bytes: byte[], path: string, append: boolean): int;
+		(bytes: byte[], path: java.nio.file.Path, append: boolean): int;
+		(content: string, path: java.io.File, append: boolean): int;
+		(content: string, path: string, append: boolean): int;
+		(content: string, path: java.nio.file.Path, append: boolean): int;
 	}
 }
 export default OutputStream;
