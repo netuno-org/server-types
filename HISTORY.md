@@ -1,3 +1,11 @@
+# 1.4.3 / 2026-07-31
+
+All sources are up to date.
+
+# 1.4.2 / 2026-06-17
+
+All sources are up to date.
+
 # 1.4.1 / 2026-04-29
 
 All sources are up to date.
