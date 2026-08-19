@@ -1,8 +1,13 @@
 import {com, java, org} from '../types';
+import MongoAggregateIterable from './MongoAggregateIterable';
 import MongoFindIterable from './MongoFindIterable';
 import Values from './Values';
 
 interface MongoCollection {
+	aggregate: {
+		(pipeline: org.bson.conversions.Bson[]): MongoAggregateIterable;
+		(pipeline: any[]): MongoAggregateIterable;
+	}
 	countDocuments: {
 		(): long;
 		(filter: org.bson.conversions.Bson): long;

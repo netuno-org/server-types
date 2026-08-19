@@ -65,6 +65,7 @@ export declare namespace com.itextpdf.layout.properties {
 	export type VerticalAlignment = any;
 }
 export declare namespace com.mongodb.client.model {
+	export type BsonField = any;
 	export type CountOptions = any;
 	export type DeleteOptions = any;
 	export type DropCollectionOptions = any;
@@ -340,9 +341,6 @@ export declare namespace org.netuno.tritao.resource {
 	export type Exec$Functions$Metric = any;
 	export type MCP$MCPMiddleware = any;
 	export type Setup$RunResult = any;
-}
-export declare namespace org.netuno.tritao.resource.mongo {
-	export type MongoIndexes = any;
 }
 export declare namespace org.w3c.dom {
 	export type Document = any;

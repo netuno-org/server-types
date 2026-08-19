@@ -1,10 +1,9 @@
 import {java, org} from '../types';
-import Values from './Values';
 
 interface MongoUpdates {
 	combine: {
+		(updates: org.bson.conversions.Bson[]): org.bson.conversions.Bson;
 		(updates: any[]): org.bson.conversions.Bson;
-		(updates: Values): org.bson.conversions.Bson;
 	}
 	push: {
 		(name: string, o: java.lang.Object): org.bson.conversions.Bson;

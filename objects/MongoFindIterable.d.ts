@@ -25,7 +25,7 @@ interface MongoFindIterable {
 		(min: org.bson.conversions.Bson): MongoFindIterable;
 	}
 	projection: {
-		(sort: org.bson.conversions.Bson): MongoFindIterable;
+		(projection: org.bson.conversions.Bson): MongoFindIterable;
 	}
 	skip: {
 		(skip: int): MongoFindIterable;

@@ -3,6 +3,9 @@ import RelationshipLink from './RelationshipLink';
 import Where from './Where';
 
 interface Link {
+	getAlias: {
+		(): string;
+	}
 	getForm: {
 		(): string;
 	}
@@ -17,7 +20,11 @@ interface Link {
 	}
 	link: {
 		(formLink: string): Link;
+		(formLink: string, alias: string): Link;
 		(formLink: Link): Link;
+	}
+	setAlias: {
+		(alias: string): Link;
 	}
 	setForm: {
 		(form: string): Link;

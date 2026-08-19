@@ -1,10 +1,21 @@
 import {com, org} from '../types';
+import MongoAccumulators from '../objects/MongoAccumulators';
+import MongoAggregates from '../objects/MongoAggregates';
 import MongoDatabase from '../objects/MongoDatabase';
 import Values from '../objects/Values';
 import MongoFilters from '../objects/MongoFilters';
+import MongoIndexes from '../objects/MongoIndexes';
+import MongoProjections from '../objects/MongoProjections';
+import MongoSorts from '../objects/MongoSorts';
 import MongoUpdates from '../objects/MongoUpdates';
 
 interface Mongo {
+	accumulators: {
+		(): MongoAccumulators;
+	}
+	aggregates: {
+		(): MongoAggregates;
+	}
 	close: {
 		(): void;
 	}
@@ -42,7 +53,7 @@ interface Mongo {
 		(): com.mongodb.client.model.FindOneAndUpdateOptions;
 	}
 	indexes: {
-		(): org.netuno.tritao.resource.mongo.MongoIndexes;
+		(): MongoIndexes;
 	}
 	init: {
 		(): Mongo;
@@ -54,8 +65,14 @@ interface Mongo {
 	insertOneOptions: {
 		(): com.mongodb.client.model.InsertOneOptions;
 	}
+	projections: {
+		(): MongoProjections;
+	}
 	replaceOptions: {
 		(): com.mongodb.client.model.ReplaceOptions;
+	}
+	sorts: {
+		(): MongoSorts;
 	}
 	textSearchOptions: {
 		(): com.mongodb.client.model.TextSearchOptions;

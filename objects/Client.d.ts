@@ -2,6 +2,12 @@ import {com, java, org} from '../types';
 import Values from './Values';
 
 interface Client {
+	cancel: {
+		(): boolean;
+	}
+	cancelStream: {
+		(key: string): boolean;
+	}
 	chat: {
 		(model: string, messages: Values): Values;
 		(model: string, messages: Values, options: Values): Values;
@@ -24,13 +30,25 @@ interface Client {
 	getMaxToolLoops: {
 		(): int;
 	}
+	getStreamKey: {
+		(): string;
+	}
 	instance: {
 		(): com.openai.client.OpenAIClient;
 	}
 	invokeTool: {
 		(toolName: string, arguments: Values): Values;
 	}
+	isCancelled: {
+		(): boolean;
+	}
 	isInitialized: {
+		(): boolean;
+	}
+	isStreaming: {
+		(key: string): boolean;
+	}
+	isUsageTracking: {
 		(): boolean;
 	}
 	maxToolLoops: {
@@ -57,6 +75,16 @@ interface Client {
 		(messages: Values, onToken: java.util.function.Consumer, toolCallback: org.netuno.tritao.ai.client.Client$ToolCallback): void;
 		(messages: Values, options: Values, onToken: java.util.function.Consumer): void;
 		(messages: Values, options: Values, onToken: java.util.function.Consumer, toolCallback: org.netuno.tritao.ai.client.Client$ToolCallback): void;
+	}
+	streamKey: {
+		(key: string): Client;
+	}
+	usage: {
+		(): Values;
+		(response: Values): Values;
+	}
+	usageTracking: {
+		(enabled: boolean): Client;
 	}
 }
 export default Client;

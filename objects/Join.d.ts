@@ -3,6 +3,9 @@ import Relationship from './Relationship';
 import Where from './Where';
 
 interface Join {
+	getAlias: {
+		(): string;
+	}
 	getJoinType: {
 		(): org.netuno.tritao.db.form.join.JoinType;
 	}
@@ -14,6 +17,9 @@ interface Join {
 	}
 	getWhere: {
 		(): Where;
+	}
+	setAlias: {
+		(alias: string): Join;
 	}
 	setJoinType: {
 		(joinType: org.netuno.tritao.db.form.join.JoinType): Join;
