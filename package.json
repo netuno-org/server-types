@@ -1,6 +1,6 @@
 {
   "name": "@netuno/server-types",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "TypeScript declarations to server-side JavaScript development over the Netuno platform.",
   "main": "main.d.ts",
   "types": "main.d.ts",
