@@ -1,19 +1,34 @@
 import {org} from '../types';
-import Column from './Column';
+import DBColumn from './DBColumn';
 import Values from './Values';
 
-interface CheckExists {
+/**
+ * DBIndex
+ * 
+ * Realiza a manipulação de indexes em base de dados.
+ * 
+ * @example
+ * ```javascript
+ * if (!_db.checkExists().index("client", "name")) {
+ *     _db.index().create(
+ *         "client", // Nome da Tabela
+ *         "name" // Nome da Coluna
+ *     ); // O index client_name_idx será criado criado.
+ * }
+ * ```
+*/
+interface DBIndex {
 	coalesce: {
 		(params: string[]): string;
 	}
-	column: {
-		(table: string, column: string): boolean;
-	}
 	columnDataType: {
-		(data: org.netuno.tritao.com.ComponentData): Column;
+		(data: org.netuno.tritao.com.ComponentData): DBColumn;
 	}
 	concatenation: {
 		(param1: string, param2: string): string;
+	}
+	create: {
+		(table: string, column: string): DBIndex;
 	}
 	getBuilder: {
 		(): org.netuno.tritao.db.Builder;
@@ -21,6 +36,9 @@ interface CheckExists {
 	getDataValue: {
 		(data: org.netuno.tritao.com.ComponentData): string;
 		(data: org.netuno.tritao.com.ComponentData, value: string): string;
+	}
+	getDatabaseName: {
+		(): string;
 	}
 	getExecutor: {
 		(): org.netuno.tritao.db.DBExecutor;
@@ -37,12 +55,16 @@ interface CheckExists {
 	getProteu: {
 		(): org.netuno.proteu.Proteu;
 	}
-	index: {
-		(index: string): boolean;
-		(tableName: string, columnName: string): boolean;
-	}
 	insertInto: {
-		(tableName: string, data: Values): int;
+		(tableName: string, data: Values): long;
+	}
+	isClickHouse: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
+	}
+	isDuckDB: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
 	}
 	isH2: {
 		(): boolean;
@@ -59,6 +81,10 @@ interface CheckExists {
 		(): boolean;
 		(builder: org.netuno.tritao.db.Builder): boolean;
 	}
+	isOracle: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
+	}
 	isPostgreSQL: {
 		(): boolean;
 		(builder: org.netuno.tritao.db.Builder): boolean;
@@ -68,14 +94,9 @@ interface CheckExists {
 	}
 	sequence: {
 		(): boolean;
-		(name: string): boolean;
-		(tableName: string, columnName: string): boolean;
-	}
-	table: {
-		(table: string): boolean;
 	}
 	unaccent: {
 		(input: string): string;
 	}
 }
-export default CheckExists;
+export default DBIndex;

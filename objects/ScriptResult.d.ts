@@ -1,5 +1,10 @@
 import {java, org} from '../types';
 
+/**
+ * ScriptResult
+ * 
+ * Script execution results if an error occurred or was successful.
+*/
 interface ScriptResult {
 	error: {
 		(): java.lang.Throwable;

@@ -1,5 +1,10 @@
 import {org} from '../types';
 
+/**
+ * Setup
+ * 
+ * Configuration management and definition of the database structure.
+*/
 interface Setup {
 	autoCreateSchema: {
 		(): boolean;

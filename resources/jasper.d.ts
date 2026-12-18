@@ -3,6 +3,11 @@ import OutputStream from '../objects/OutputStream';
 import Values from '../objects/Values';
 import _storage from './storage';
 
+/**
+ * Jasper
+ * 
+ * Integration with [Jasper](https://www.jaspersoft.com/) reports.
+*/
 interface Jasper {
 	exportToHtmlFile: {
 		(storage: typeof _storage): boolean;

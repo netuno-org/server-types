@@ -1,5 +1,10 @@
 import {java, org} from '../types';
 
+/**
+ * OutputStream
+ * 
+ * É utilizado para gerir a saída do fluxo de dados.
+*/
 interface OutputStream {
 	close: {
 		(): void;

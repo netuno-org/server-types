@@ -1,6 +1,13 @@
 import {com} from '../types';
 import Values from '../objects/Values';
 
+/**
+ * RabbitMQ
+ * 
+ * Integration with RabbitMQ.
+ * 
+ * Allows you to send and receive messages.
+*/
 interface RabbitMQ {
 	basicConsume: {
 		(settings: Values): RabbitMQ;

@@ -1,6 +1,11 @@
 import {org} from '../types';
 import Values from '../objects/Values';
 
+/**
+ * Component
+ * 
+ * Manage the execution of the components (represent 1 or more fields) that are integrated into the automatically generated forms.
+*/
 interface Component {
 	addDataStructure: {
 		(name: string, type: string, size: int): void;

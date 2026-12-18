@@ -1,36 +1,50 @@
-import {org} from '../types';
-import Column from './Column';
+import {java, org} from '../types';
+import DBColumn from './DBColumn';
 import Values from './Values';
 
-interface Sequence {
+/**
+ * DBTable
+ * 
+ * Realiza a manipulação de tabelas em base de dados.
+ * 
+ * @example
+ * ```javascript
+ * if (_db.checkExists().table("clients")) {
+ *     _db.table().rename(
+ *         "clients", // Nome Antigo
+ *         "client" // Novo Nome
+ *     );
+ * }
+ * ```
+*/
+interface DBTable {
 	coalesce: {
 		(params: string[]): string;
 	}
 	columnDataType: {
-		(data: org.netuno.tritao.com.ComponentData): Column;
-	}
-	commandNextValue: {
-		(sequenceName: string): string;
+		(data: org.netuno.tritao.com.ComponentData): DBColumn;
 	}
 	concatenation: {
 		(param1: string, param2: string): string;
 	}
+	coreNames: {
+		(): java.lang.String[];
+	}
 	create: {
-		(name: string): Sequence;
-		(name: string, startWith: int): Sequence;
+		(name: string, columns: DBColumn[]): DBTable;
 	}
 	drop: {
-		(name: string): Sequence;
+		(name: string): DBTable;
 	}
 	getBuilder: {
 		(): org.netuno.tritao.db.Builder;
 	}
-	getCurrentValue: {
-		(sequenceName: string): int;
-	}
 	getDataValue: {
 		(data: org.netuno.tritao.com.ComponentData): string;
 		(data: org.netuno.tritao.com.ComponentData, value: string): string;
+	}
+	getDatabaseName: {
+		(): string;
 	}
 	getExecutor: {
 		(): org.netuno.tritao.db.DBExecutor;
@@ -48,7 +62,15 @@ interface Sequence {
 		(): org.netuno.proteu.Proteu;
 	}
 	insertInto: {
-		(tableName: string, data: Values): int;
+		(tableName: string, data: Values): long;
+	}
+	isClickHouse: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
+	}
+	isDuckDB: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
 	}
 	isH2: {
 		(): boolean;
@@ -65,19 +87,22 @@ interface Sequence {
 		(): boolean;
 		(builder: org.netuno.tritao.db.Builder): boolean;
 	}
+	isOracle: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
+	}
 	isPostgreSQL: {
 		(): boolean;
 		(builder: org.netuno.tritao.db.Builder): boolean;
 	}
+	newColumn: {
+		(): DBColumn;
+	}
 	rename: {
-		(oldName: string, newName: string): Sequence;
+		(oldName: string, newName: string): DBTable;
 	}
 	renameIfExists: {
-		(oldName: string, newName: string): Sequence;
-	}
-	restart: {
-		(sequenceName: string, nextValue: int): Sequence;
-		(sequenceName: string, tableName: string, column: string): Sequence;
+		(oldName: string, newName: string): DBTable;
 	}
 	searchComparison: {
 		(param: string): string;
@@ -85,11 +110,11 @@ interface Sequence {
 	sequence: {
 		(): boolean;
 	}
-	supported: {
-		(): boolean;
+	syncAutoIncrementIds: {
+		(): DBTable;
 	}
 	unaccent: {
 		(input: string): string;
 	}
 }
-export default Sequence;
+export default DBTable;

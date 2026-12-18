@@ -5,6 +5,11 @@ import OutputStream from './OutputStream';
 import ProcessResult from './ProcessResult';
 import _storage from '../resources/storage';
 
+/**
+ * ProcessLauncher
+ * 
+ * Managing process execution allows you to run external programs and terminal commands.
+*/
 interface ProcessLauncher {
 	autoCloseOutputStreams: {
 		(): boolean;
@@ -15,10 +20,33 @@ interface ProcessLauncher {
 		(wait: boolean): ProcessLauncher;
 	}
 	directory: {
+		/**
+		 * Gets the path where the commands will be executed.
+		 *
+		 * @returns The location where the command will be executed.
+		 */
 		(): string;
 		(file: java.io.File): org.netuno.psamata.os.ProcessLauncher;
+		/**
+		 * Defines the path where the commands will be executed.
+		 *
+		 * @param directory - The location where the command will be executed.
+		 * @returns Instance of the operating system resource.
+		 */
 		(directory: string): ProcessLauncher;
+		/**
+		 * Defines the path where the commands will be executed.
+		 *
+		 * @param directory - The location where the command will be executed.
+		 * @returns Instance of the operating system resource.
+		 */
 		(directory: File): ProcessLauncher;
+		/**
+		 * Defines the path where the commands will be executed.
+		 *
+		 * @param directory - The location where the command will be executed.
+		 * @returns Instance of the operating system resource.
+		 */
 		(directory: typeof _storage): ProcessLauncher;
 	}
 	env: {
@@ -38,8 +66,26 @@ interface ProcessLauncher {
 		(err: OutputStream): ProcessLauncher;
 	}
 	execute: {
+		/**
+		 * Executes a command in the operating system and obtains the result of the execution, the first item is the command and the following are parameters.
+		 *
+		 * @param command - The command and optional parameters that will be executed.
+		 * @returns Result of executing the command in the operating system, including the output.
+		 */
 		(command: string[]): ProcessResult;
+		/**
+		 * Executes a command in the operating system and obtains the result of the execution, the first item is the command and the following are parameters.
+		 *
+		 * @param command - The command and optional parameters that will be executed.
+		 * @returns Result of executing the command in the operating system, including the output.
+		 */
 		(command: java.lang.String[]): ProcessResult;
+		/**
+		 * Executes a command in the operating system and obtains the result of the execution, the first item is the command and the following are parameters.
+		 *
+		 * @param command - The command and optional parameters that will be executed.
+		 * @returns Result of executing the command in the operating system, including the output.
+		 */
 		(command: Values): ProcessResult;
 	}
 	executeAsync: {
@@ -51,6 +97,11 @@ interface ProcessLauncher {
 		(): boolean;
 	}
 	getDirectory: {
+		/**
+		 * Gets the path where the commands will be executed.
+		 *
+		 * @returns The location where the command will be executed.
+		 */
 		(): string;
 	}
 	getEnv: {
@@ -154,8 +205,26 @@ interface ProcessLauncher {
 	}
 	setDirectory: {
 		(file: java.io.File): org.netuno.psamata.os.ProcessLauncher;
+		/**
+		 * Defines the path where the commands will be executed.
+		 *
+		 * @param directory - The location where the command will be executed.
+		 * @returns Instance of the operating system resource.
+		 */
 		(directory: string): ProcessLauncher;
+		/**
+		 * Defines the path where the commands will be executed.
+		 *
+		 * @param directory - The location where the command will be executed.
+		 * @returns Instance of the operating system resource.
+		 */
 		(directory: File): ProcessLauncher;
+		/**
+		 * Defines the path where the commands will be executed.
+		 *
+		 * @param directory - The location where the command will be executed.
+		 * @returns Instance of the operating system resource.
+		 */
 		(directory: typeof _storage): ProcessLauncher;
 	}
 	setEnv: {

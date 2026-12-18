@@ -1,6 +1,11 @@
 import {java} from '../types';
 import Values from './Values';
 
+/**
+ * WSMessage
+ * 
+ * Object containing the details of messages obtained through clients in WebSocket connections.
+*/
 interface WSMessage {
 	content: {
 		(): java.lang.Object;

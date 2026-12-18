@@ -1,9 +1,23 @@
 import {org} from '../types';
 import Values from '../objects/Values';
 
+/**
+ * DataItem
+ * 
+ * Data transition and control of actions operations, used in scripts in `server/actions`.
+ * 
+ * > This resource is only available in the actions execution context.
+ * 
+ * @example
+ * ```javascript
+ * if (_dataItem.isUpdate()) {
+ *     _log.info('Changed record ID: '+ _dataItem.id);
+ * }
+ * ```
+*/
 interface DataItem {
 	getCounter: {
-		(): int;
+		(): long;
 	}
 	getErrorMessage: {
 		(): string;
@@ -123,7 +137,7 @@ interface DataItem {
 		(): boolean;
 	}
 	setCounter: {
-		(counter: int): DataItem;
+		(counter: long): DataItem;
 	}
 	setErrorMessage: {
 		(errorMessage: string): DataItem;

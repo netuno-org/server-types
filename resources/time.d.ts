@@ -2,6 +2,11 @@ import {java} from '../types';
 import Values from '../objects/Values';
 import DataSchema from '../objects/DataSchema';
 
+/**
+ * Time
+ * 
+ * Temporal data management based on **java.time**.
+*/
 interface Time {
 	castToChronoLocalDate: {
 		(o: java.lang.Object): java.time.chrono.ChronoLocalDate;
@@ -10,6 +15,10 @@ interface Time {
 		(o: java.lang.Object): java.time.temporal.Temporal;
 	}
 	castToTemporalAcessor: {
+		/**
+		 * Converte o objeeto passado para TemporalAcessor.
+		 *
+		 */
 		(o: java.lang.Object): java.time.temporal.TemporalAccessor;
 	}
 	chronoField: {

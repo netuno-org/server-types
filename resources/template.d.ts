@@ -1,6 +1,13 @@
 import {} from '../types';
 import Values from '../objects/Values';
 
+/**
+ * Template
+ * 
+ * Template management resource.
+ * 
+ * This resource allows manipulation of templates based on the [Apache Velocity](https://velocity.apache.org/engine/2.4.1/user-guide.html) templating engine.
+*/
 interface Template {
 	get: {
 		(name: string): string;

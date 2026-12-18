@@ -6,6 +6,11 @@ import InputStream from '../objects/InputStream';
 import OutputStream from '../objects/OutputStream';
 import _storage from './storage';
 
+/**
+ * Image
+ * 
+ * Resource for manipulating images programmatically.
+*/
 interface Image {
 	affineTransform: {
 		(): java.awt.geom.AffineTransform;

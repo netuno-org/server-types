@@ -1,5 +1,10 @@
 import {java} from '../types';
 
+/**
+ * RandomString
+ * 
+ * O RandomString gera códigos alfanuméricos aleatórios.
+*/
 interface RandomString {
 	chars: {
 		(): char[];

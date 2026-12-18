@@ -5,6 +5,22 @@ import DataSchema from '../objects/DataSchema';
 import InputStream from '../objects/InputStream';
 import OutputStream from '../objects/OutputStream';
 
+/**
+ * Config
+ * 
+ * With the Config feature you can share information during processing and you can access your parameters at any time during the life cycle's order.
+ * 
+ * For example, when a request to process a service arrives at Netuno a series of application scripts are run and in any of these scripts it is possible to share information centrally with Config.
+ * 
+ * @example
+ * ```javascript
+ * // Add a configuration
+ * _config.set('admin-mail', 'admin@netuno.org');
+ * 
+ * // Take the configuration value
+ * const adminMail = _config.getString('admin-mail');
+ * ```
+*/
 interface Config {
 	add: {
 		(index: int, element: java.lang.Object): Values;
@@ -156,9 +172,35 @@ interface Config {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	asValues: {
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(index: int): Values;
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(index: int, defaultValue: java.lang.Object): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(key: string): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(key: string, defaultValue: java.lang.Object): Values;
 	}
 	baseFile: {
@@ -193,6 +235,11 @@ interface Config {
 		(value: java.lang.Object): boolean;
 	}
 	ensureJail: {
+		/**
+		 * Set the security restriction on a specific directory for processed objects of the file type, it can only be set once.
+		 *
+		 * @param jailPath - Path where files will be restricted.
+		 */
 		(jailPath: string): void;
 	}
 	entrySet: {
@@ -224,9 +271,34 @@ interface Config {
 		(content: org.netuno.psamata.net.Remote$Response): Values;
 	}
 	get: {
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: int): any;
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: java.lang.Object): java.lang.Object;
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: string): any;
+		/**
+		 * Gets the original object associated with the key, but cast for the specified class type.
+		 *
+		 * @param key - Key to get the associated object.
+		 * @param type - Class representing the type of object that should be cast.
+		 * @returns Original object converted to the type of the defined class.
+		 */
 		(key: string, type: java.lang.Class): any;
 	}
 	getBoolean: {
@@ -379,6 +451,11 @@ interface Config {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	getURLCharacterEncoding: {
+		/**
+		 * Gets the character encoding to be used in formatting for URL (_QueryString_).
+		 *
+		 * @returns Character encoding code.
+		 */
 		(): string;
 	}
 	getUUID: {
@@ -387,10 +464,41 @@ interface Config {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	getValues: {
+		/**
+		 * Gets all object values stored in both dictionary and list mode.
+		 *
+		 * @returns List of all obtained values.
+		 */
 		(): any[];
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(index: int): Values;
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(index: int, defaultValue: java.lang.Object): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(key: string): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(key: string, defaultValue: java.lang.Object): Values;
 	}
 	has: {
@@ -414,6 +522,11 @@ interface Config {
 		(): boolean;
 	}
 	isJail: {
+		/**
+		 * Check if the restriction is active for all associated files to be loaded only from a specific directory.
+		 *
+		 * @returns If the restriction on associated files is active.
+		 */
 		(): boolean;
 	}
 	isList: {
@@ -421,6 +534,11 @@ interface Config {
 		(o: java.lang.Object): boolean;
 	}
 	isLockedAsReadOnly: {
+		/**
+		 * Check if it is locked in read-only mode.
+		 *
+		 * @returns Whether it is in read-only mode or not.
+		 */
 		(): boolean;
 	}
 	isMap: {
@@ -479,6 +597,11 @@ interface Config {
 		(data: string): void;
 	}
 	lockAsReadOnly: {
+		/**
+		 * Check if it is locked in read-only mode.
+		 *
+		 * @returns Whether it is in read-only mode or not.
+		 */
 		(): Values;
 	}
 	map: {
@@ -610,6 +733,11 @@ interface Config {
 		(key: string): Values;
 	}
 	setURLCharacterEncoding: {
+		/**
+		 * Defines the character encoding to be used in formatting for URL (_QueryString_).
+		 *
+		 * @param characterEncoding - Character encoding code.
+		 */
 		(characterEncoding: string): void;
 	}
 	size: {
@@ -706,6 +834,11 @@ interface Config {
 		(values: Values): Values | DataSchema | java.util.Map;
 	}
 	values: {
+		/**
+		 * Gets all object values stored in both dictionary and list mode.
+		 *
+		 * @returns List of all obtained values.
+		 */
 		(): java.lang.Object[];
 	}
 	valuesToString: {

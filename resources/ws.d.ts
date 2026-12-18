@@ -2,6 +2,11 @@ import {jakarta} from '../types';
 import Values from '../objects/Values';
 import WSMessage from '../objects/WSMessage';
 
+/**
+ * WebSocket
+ * 
+ * Management of connections and communication with customers.
+*/
 interface WS {
 	allSessionsEndpoints: {
 		(): Values;

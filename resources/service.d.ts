@@ -1,5 +1,12 @@
 import {java, org} from '../types';
 
+/**
+ * Service
+ * 
+ * Manages the execution of the services scripts in `server/services`.
+ * 
+ * > This resource is only available in the services execution context.
+*/
 interface Service {
 	allow: {
 		(): void;

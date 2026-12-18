@@ -313,26 +313,20 @@ export declare namespace org.netuno.tritao.db {
 	export type DataItem$Status = any;
 	export type DataItem$StatusType = any;
 }
-export declare namespace org.netuno.tritao.db.form {
-	export type Field = any;
-}
 export declare namespace org.netuno.tritao.db.form.join {
 	export type JoinType = any;
 	export type RelationshipType = any;
 }
-export declare namespace org.netuno.tritao.db.form.pagination {
-	export type Pagination = any;
-}
-export declare namespace org.netuno.tritao.db.form.populate {
-	export type Populate = any;
+export declare namespace org.netuno.tritao.db.form.suboperation {
+	export type Suboperation = any;
 }
 export declare namespace org.netuno.tritao.db.form.where {
-	export type ConditionalOperatorType = any;
-	export type RelationalOperatorType = any;
+	export type DBFormConditionalOperatorType = any;
+	export type DBFormRelationalOperatorType = any;
 }
 export declare namespace org.netuno.tritao.db.manager {
 	export type ManagerBase = any;
-	export type Column$Type = any;
+	export type DBColumn$Type = any;
 }
 export declare namespace org.netuno.tritao.hili {
 	export type Hili = any;

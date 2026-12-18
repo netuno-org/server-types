@@ -7,6 +7,39 @@ import Functions from '../objects/Functions';
 import InputStream from '../objects/InputStream';
 import OutputStream from '../objects/OutputStream';
 
+/**
+ * Exec
+ * 
+ * Functionalities to aid code execution.
+ * 
+ * It performs the execution of other scripts, it also supports the execution of scripts in other programming languages.
+ * 
+ * Executes the indicated script, returning its output.
+ * 
+ * Main functions:
+ * - [bind](#bind)
+ * - [core](#core)
+ * - [service](#service)
+ * - [sleep](#sleep)
+ * - [stop](#stop)
+ * - [gc](#gc)
+ * 
+ * @example
+ * ```javascript
+ * // Run another App script in `server/core/`
+ * const outputOutput = _exec.core("other-script");
+ * 
+ * // Run another App script in `server/services/`
+ * const outputService = _exec.service("other-service");
+ * 
+ * // Pause for 2 seconds:`
+ * _exec.sleep(2000);
+ * 
+ * // Execution stop:`
+ * _exec.stop();
+ * 
+ * ```
+*/
 interface Exec {
 	add: {
 		(index: int, element: java.lang.Object): Values;
@@ -161,9 +194,35 @@ interface Exec {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	asValues: {
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(index: int): Values;
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(index: int, defaultValue: java.lang.Object): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(key: string): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(key: string, defaultValue: java.lang.Object): Values;
 	}
 	baseFile: {
@@ -173,6 +232,18 @@ interface Exec {
 		(func: java.util.function.Function): void;
 	}
 	bind: {
+		/**
+		 * Transitions variables between scripts, including between different programming languages.
+		 *
+		 * @example
+		 * ```javascript
+		 * const originalVar = "test";
+		 * _exec    .bind("transitVar", originalVar)    .core("another-script-maybe-in-another-language");
+		 * ```
+		 *
+		 * @param key - Variable name that will be available in the other script that will be executed.
+		 * @param value - Object to be passed to the other script that will be executed.
+		 */
 		(key: string, value: java.lang.Object): Exec;
 	}
 	cj: {
@@ -208,13 +279,39 @@ interface Exec {
 		(value: java.lang.Object): boolean;
 	}
 	core: {
+		/**
+		 * Execution of scripts that are in the `server/core/` folder.
+		 *
+		 * @example
+		 * ```javascript
+		 * _exec.core("another-script-maybe-in-another-language");
+		 * ```
+		 *
+		 * @param path - Script path with source in `core/` to execute.
+		 */
 		(path: string): ScriptResult;
+		/**
+		 * Execution of scripts that are in the `server/core/` folder.
+		 *
+		 * @example
+		 * ```javascript
+		 * _exec.core("another-script-maybe-in-another-language");
+		 * ```
+		 *
+		 * @param path - Script path with source in `core/` to execute.
+		 * @param path - Script path with source in `core/` to execute.
+		 */
 		(path: string, path: boolean): ScriptResult;
 	}
 	debug: {
 		(): void;
 	}
 	ensureJail: {
+		/**
+		 * Set the security restriction on a specific directory for processed objects of the file type, it can only be set once.
+		 *
+		 * @param jailPath - Path where files will be restricted.
+		 */
 		(jailPath: string): void;
 	}
 	entrySet: {
@@ -246,18 +343,57 @@ interface Exec {
 		(content: org.netuno.psamata.net.Remote$Response): Values;
 	}
 	functions: {
+		/**
+		 * Manages the execution of functions.
+		 *
+		 */
 		(): Functions;
 		(functions: java.util.function.Function[]): Functions;
 		(data: java.lang.Object): Functions;
 		(data: java.lang.Object, functions: java.util.function.Function[]): Functions;
 	}
 	gc: {
+		/**
+		 * Performs memory cleanup by running the garbage collector ([JVM garbage collector](https://www.baeldung.com/jvm-garbage-collectors)).
+		 *
+		 * @example
+		 * ```javascript
+		 * // Free up memory by running Garbage Collector:
+		 * _exec.gc();
+		 * ```
+		 *
+		 */
 		(): void;
 	}
 	get: {
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: int): any;
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: java.lang.Object): java.lang.Object;
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: string): any;
+		/**
+		 * Gets the original object associated with the key, but cast for the specified class type.
+		 *
+		 * @param key - Key to get the associated object.
+		 * @param type - Class representing the type of object that should be cast.
+		 * @returns Original object converted to the type of the defined class.
+		 */
 		(key: string, type: java.lang.Class): any;
 	}
 	getBoolean: {
@@ -410,6 +546,11 @@ interface Exec {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	getURLCharacterEncoding: {
+		/**
+		 * Gets the character encoding to be used in formatting for URL (_QueryString_).
+		 *
+		 * @returns Character encoding code.
+		 */
 		(): string;
 	}
 	getUUID: {
@@ -418,10 +559,41 @@ interface Exec {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	getValues: {
+		/**
+		 * Gets all object values stored in both dictionary and list mode.
+		 *
+		 * @returns List of all obtained values.
+		 */
 		(): any[];
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(index: int): Values;
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(index: int, defaultValue: java.lang.Object): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(key: string): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(key: string, defaultValue: java.lang.Object): Values;
 	}
 	groovy: {
@@ -449,6 +621,11 @@ interface Exec {
 		(): boolean;
 	}
 	isJail: {
+		/**
+		 * Check if the restriction is active for all associated files to be loaded only from a specific directory.
+		 *
+		 * @returns If the restriction on associated files is active.
+		 */
 		(): boolean;
 	}
 	isList: {
@@ -456,6 +633,11 @@ interface Exec {
 		(o: java.lang.Object): boolean;
 	}
 	isLockedAsReadOnly: {
+		/**
+		 * Check if it is locked in read-only mode.
+		 *
+		 * @returns Whether it is in read-only mode or not.
+		 */
 		(): boolean;
 	}
 	isMap: {
@@ -522,6 +704,11 @@ interface Exec {
 		(data: string): void;
 	}
 	lockAsReadOnly: {
+		/**
+		 * Check if it is locked in read-only mode.
+		 *
+		 * @returns Whether it is in read-only mode or not.
+		 */
 		(): Values;
 	}
 	map: {
@@ -621,7 +808,28 @@ interface Exec {
 		(map: Values | DataSchema | java.util.Map, content: string, splitter: string, ignoreCase: boolean): string;
 	}
 	service: {
+		/**
+		 * Execution of scripts that are in the `server/services/` folder.
+		 *
+		 * @example
+		 * ```javascript
+		 * _exec.service("another-script-maybe-in-another-language");
+		 * ```
+		 *
+		 * @param path - Script path originating from 'services/' to be executed.
+		 */
 		(path: string): ScriptResult;
+		/**
+		 * Execution of scripts that are in the `server/services/` folder.
+		 *
+		 * @example
+		 * ```javascript
+		 * _exec.service("another-script-maybe-in-another-language");
+		 * ```
+		 *
+		 * @param path - Script path originating from 'services/' to be executed.
+		 * @param preserveContext - Whether to keep the same execution context or start a new one.
+		 */
 		(path: string, preserveContext: boolean): ScriptResult;
 	}
 	set: {
@@ -668,6 +876,11 @@ interface Exec {
 		(key: string): Values;
 	}
 	setURLCharacterEncoding: {
+		/**
+		 * Defines the character encoding to be used in formatting for URL (_QueryString_).
+		 *
+		 * @param characterEncoding - Character encoding code.
+		 */
 		(characterEncoding: string): void;
 	}
 	size: {
@@ -680,6 +893,17 @@ interface Exec {
 		(): int;
 	}
 	sleep: {
+		/**
+		 * Pauses execution, useful for causing some controlled processing delay.
+		 *
+		 * @example
+		 * ```javascript
+		 * // Stop the execution for 3 seconds:
+		 * _exec.sleep(3000);
+		 * ```
+		 *
+		 * @param interval - Time interval in milliseconds to pause execution.
+		 */
 		(interval: long): void;
 	}
 	sort: {
@@ -690,6 +914,18 @@ interface Exec {
 		(): java.util.Spliterator;
 	}
 	stop: {
+		/**
+		 * It stops the execution of the current script, useful for interrupting the execution.
+		 *
+		 * @example
+		 * ```javascript
+		 * // For the execution:
+		 * _out.println('Will stop...<br/>');
+		 * _exec.stop();
+		 * _out.println('Not run this line.');
+		 * ```
+		 *
+		 */
 		(): void;
 	}
 	subList: {
@@ -770,6 +1006,11 @@ interface Exec {
 		(values: Values): Values | DataSchema | java.util.Map;
 	}
 	values: {
+		/**
+		 * Gets all object values stored in both dictionary and list mode.
+		 *
+		 * @returns List of all obtained values.
+		 */
 		(): java.lang.Object[];
 	}
 	valuesToString: {

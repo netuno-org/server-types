@@ -1,6 +1,11 @@
 import {java} from '../types';
 import Values from '../objects/Values';
 
+/**
+ * Form
+ * 
+ * Responsible for managing application reports programmatically.
+*/
 interface Report {
 	all: {
 		(): Values[];

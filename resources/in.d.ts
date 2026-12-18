@@ -3,6 +3,11 @@ import File from '../objects/File';
 import OutputStream from '../objects/OutputStream';
 import _storage from './storage';
 
+/**
+ * In
+ * 
+ * HTTP request data input resource.
+*/
 interface In {
 	available: {
 		(): boolean;

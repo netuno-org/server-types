@@ -1,6 +1,11 @@
 import {java} from '../types';
 import OutputStream from './OutputStream';
 
+/**
+ * InputStream
+ * 
+ * É utilizado para gerir a entrada do fluxo de dados.
+*/
 interface InputStream {
 	available: {
 		(): int;

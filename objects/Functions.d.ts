@@ -1,5 +1,10 @@
 import {java, org} from '../types';
 
+/**
+ * Functions
+ * 
+ * Orchestrates the execution of functions.
+*/
 interface Functions {
 	add: {
 		(func: java.util.function.Function): Functions;

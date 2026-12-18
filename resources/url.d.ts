@@ -1,5 +1,10 @@
 import {java, org} from '../types';
 
+/**
+ * URL
+ * 
+ * Application URL management resource.
+*/
 interface URL {
 	contains: {
 		(string: string): boolean;

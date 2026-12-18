@@ -1,6 +1,11 @@
 import {com} from '../types';
 import Values from '../objects/Values';
 
+/**
+ * Firebase
+ * 
+ * Firebase integration feature.
+*/
 interface Firebase {
 	active: {
 		(): boolean;

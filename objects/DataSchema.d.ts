@@ -5,6 +5,25 @@ import DataSchema from './DataSchema';
 import InputStream from './InputStream';
 import OutputStream from './OutputStream';
 
+/**
+ * DataSchema
+ * 
+ * Manages the dynamic build of OpenAPI Schema and is used in scripts that are in `server/services/_schema`.
+ * 
+ * @example
+ * ```javascript
+ * if (_dataSchema.isMethod('POST')) {
+ *     _dataSchema.getValues('properties')
+ *         .set(
+ *             'uid',
+ *             _val.map()
+ *                 .set('type', 'uid')
+ *         )
+ *     _dataSchema.getValues('required')
+ *         .add('uid')
+ * }
+ * ```
+*/
 interface DataSchema {
 	add: {
 		(index: int, element: java.lang.Object): Values;
@@ -156,9 +175,35 @@ interface DataSchema {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	asValues: {
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(index: int): Values;
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(index: int, defaultValue: java.lang.Object): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(key: string): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(key: string, defaultValue: java.lang.Object): Values;
 	}
 	baseFile: {
@@ -193,6 +238,11 @@ interface DataSchema {
 		(value: java.lang.Object): boolean;
 	}
 	ensureJail: {
+		/**
+		 * Set the security restriction on a specific directory for processed objects of the file type, it can only be set once.
+		 *
+		 * @param jailPath - Path where files will be restricted.
+		 */
 		(jailPath: string): void;
 	}
 	entrySet: {
@@ -224,9 +274,34 @@ interface DataSchema {
 		(content: org.netuno.psamata.net.Remote$Response): Values;
 	}
 	get: {
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: int): any;
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: java.lang.Object): java.lang.Object;
+		/**
+		 * Gets the original object associated with the key.
+		 *
+		 * @param key - Key to get the object to associate.
+		 * @returns Original object without conversions.
+		 */
 		(key: string): any;
+		/**
+		 * Gets the original object associated with the key, but cast for the specified class type.
+		 *
+		 * @param key - Key to get the associated object.
+		 * @param type - Class representing the type of object that should be cast.
+		 * @returns Original object converted to the type of the defined class.
+		 */
 		(key: string, type: java.lang.Class): any;
 	}
 	getBoolean: {
@@ -388,6 +463,11 @@ interface DataSchema {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	getURLCharacterEncoding: {
+		/**
+		 * Gets the character encoding to be used in formatting for URL (_QueryString_).
+		 *
+		 * @returns Character encoding code.
+		 */
 		(): string;
 	}
 	getUUID: {
@@ -396,10 +476,41 @@ interface DataSchema {
 		(key: string, defaultValue: java.util.UUID): java.util.UUID;
 	}
 	getValues: {
+		/**
+		 * Gets all object values stored in both dictionary and list mode.
+		 *
+		 * @returns List of all obtained values.
+		 */
 		(): any[];
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(index: int): Values;
+		/**
+		 * Gets the object associated with the index and then casts to Values (Dictionary or List).
+		 *
+		 * @param index - The index to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(index: int, defaultValue: java.lang.Object): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @returns Object converted to Values.
+		 */
 		(key: string): Values;
+		/**
+		 * Gets the object associated with the key and then casts to Values (Dictionary or List).
+		 *
+		 * @param key - The key to get the associated object.
+		 * @param defaultValue - If it fails to get the value as an object in Values then it returns this default value instead.
+		 * @returns Object converted to Values.
+		 */
 		(key: string, defaultValue: java.lang.Object): Values;
 	}
 	has: {
@@ -430,6 +541,11 @@ interface DataSchema {
 		(): boolean;
 	}
 	isJail: {
+		/**
+		 * Check if the restriction is active for all associated files to be loaded only from a specific directory.
+		 *
+		 * @returns If the restriction on associated files is active.
+		 */
 		(): boolean;
 	}
 	isList: {
@@ -437,6 +553,11 @@ interface DataSchema {
 		(o: java.lang.Object): boolean;
 	}
 	isLockedAsReadOnly: {
+		/**
+		 * Check if it is locked in read-only mode.
+		 *
+		 * @returns Whether it is in read-only mode or not.
+		 */
 		(): boolean;
 	}
 	isMap: {
@@ -501,6 +622,11 @@ interface DataSchema {
 		(data: string): void;
 	}
 	lockAsReadOnly: {
+		/**
+		 * Check if it is locked in read-only mode.
+		 *
+		 * @returns Whether it is in read-only mode or not.
+		 */
 		(): Values;
 	}
 	map: {
@@ -659,6 +785,11 @@ interface DataSchema {
 		(statusCode: int): DataSchema;
 	}
 	setURLCharacterEncoding: {
+		/**
+		 * Defines the character encoding to be used in formatting for URL (_QueryString_).
+		 *
+		 * @param characterEncoding - Character encoding code.
+		 */
 		(characterEncoding: string): void;
 	}
 	size: {
@@ -759,6 +890,11 @@ interface DataSchema {
 		(values: Values): Values | DataSchema | java.util.Map;
 	}
 	values: {
+		/**
+		 * Gets all object values stored in both dictionary and list mode.
+		 *
+		 * @returns List of all obtained values.
+		 */
 		(): java.lang.Object[];
 	}
 	valuesToString: {

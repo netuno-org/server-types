@@ -3,6 +3,11 @@ import PushSubscriptionState from '../objects/PushSubscriptionState';
 import Values from '../objects/Values';
 import DataSchema from '../objects/DataSchema';
 
+/**
+ * Push
+ * 
+ * A browser-based notification manager that integrates the [Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API) and uses [Web Push](https://github.com/interaso/webpush).
+*/
 interface Push {
 	applicationServerKey: {
 		(): string;

@@ -1,21 +1,37 @@
 import {org} from '../types';
 import Values from './Values';
 
-interface Column {
+/**
+ * DBColumn
+ * 
+ * Realiza a manipulação de colunas em base de dados.
+ * 
+ * @example
+ * ```javascript
+ * if (!_db.checkExists().column("client", "description")) {
+ *     _db.column().rename(
+ *         "client", // Tabela
+ *         "description", // Nome Antigo
+ *         "name" // Novo Nome
+ *     );
+ * }
+ * ```
+*/
+interface DBColumn {
 	changeType: {
-		(table: string): Column;
+		(table: string): DBColumn;
 	}
 	coalesce: {
 		(params: string[]): string;
 	}
 	columnDataType: {
-		(data: org.netuno.tritao.com.ComponentData): Column;
+		(data: org.netuno.tritao.com.ComponentData): DBColumn;
 	}
 	concatenation: {
 		(param1: string, param2: string): string;
 	}
 	drop: {
-		(table: string, column: string): Column;
+		(table: string, column: string): DBColumn;
 	}
 	getBuilder: {
 		(): org.netuno.tritao.db.Builder;
@@ -23,6 +39,9 @@ interface Column {
 	getDataValue: {
 		(data: org.netuno.tritao.com.ComponentData): string;
 		(data: org.netuno.tritao.com.ComponentData, value: string): string;
+	}
+	getDatabaseName: {
+		(): string;
 	}
 	getDefault: {
 		(): string;
@@ -54,11 +73,22 @@ interface Column {
 	getScale: {
 		(): int;
 	}
+	getTableName: {
+		(): string;
+	}
 	getType: {
-		(): org.netuno.tritao.db.manager.Column$Type;
+		(): org.netuno.tritao.db.manager.DBColumn$Type;
 	}
 	insertInto: {
-		(tableName: string, data: Values): int;
+		(tableName: string, data: Values): long;
+	}
+	isClickHouse: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
+	}
+	isDuckDB: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
 	}
 	isH2: {
 		(): boolean;
@@ -78,6 +108,10 @@ interface Column {
 	isNotNull: {
 		(): boolean;
 	}
+	isOracle: {
+		(): boolean;
+		(builder: org.netuno.tritao.db.Builder): boolean;
+	}
 	isPostgreSQL: {
 		(): boolean;
 		(builder: org.netuno.tritao.db.Builder): boolean;
@@ -86,10 +120,10 @@ interface Column {
 		(): boolean;
 	}
 	rename: {
-		(table: string, oldName: string, newName: string): Column;
+		(table: string, oldName: string, newName: string): DBColumn;
 	}
 	renameIfExists: {
-		(table: string, oldName: string, newName: string): Column;
+		(table: string, oldName: string, newName: string): DBColumn;
 	}
 	searchComparison: {
 		(param: string): string;
@@ -98,47 +132,49 @@ interface Column {
 		(): boolean;
 	}
 	setDefault: {
-		(): Column;
-		(_default: boolean): Column;
-		(_default: double): Column;
-		(_default: float): Column;
-		(_default: int): Column;
-		(_default: string): Column;
-		(_default: long): Column;
+		(): DBColumn;
+		(_default: boolean): DBColumn;
+		(_default: double): DBColumn;
+		(_default: float): DBColumn;
+		(_default: string): DBColumn;
+		(_default: long): DBColumn;
 	}
 	setDefaultAsCurrentDate: {
-		(): Column;
+		(): DBColumn;
 	}
 	setDefaultAsCurrentTime: {
-		(): Column;
+		(): DBColumn;
 	}
 	setDefaultAsCurrentTimeStamp: {
-		(): Column;
+		(): DBColumn;
 	}
 	setDefaultAsNewUUID: {
-		(): Column;
+		(): DBColumn;
 	}
 	setMaxLength: {
-		(maxLength: int): Column;
+		(maxLength: int): DBColumn;
 	}
 	setName: {
-		(name: string): Column;
+		(name: string): DBColumn;
 	}
 	setNotNull: {
-		(notNull: boolean): Column;
+		(notNull: boolean): DBColumn;
 	}
 	setPrecision: {
-		(precision: int): Column;
+		(precision: int): DBColumn;
 	}
 	setPrimaryKey: {
-		(primaryKey: boolean): Column;
+		(primaryKey: boolean): DBColumn;
 	}
 	setScale: {
-		(scale: int): Column;
+		(scale: int): DBColumn;
+	}
+	setTableName: {
+		(tableName: string): DBColumn;
 	}
 	setType: {
-		(typeName: string): Column;
-		(type: org.netuno.tritao.db.manager.Column$Type): Column;
+		(typeName: string): DBColumn;
+		(type: org.netuno.tritao.db.manager.DBColumn$Type): DBColumn;
 	}
 	toDefaultDefinition: {
 		(): string;
@@ -153,4 +189,4 @@ interface Column {
 		(input: string): string;
 	}
 }
-export default Column;
+export default DBColumn;

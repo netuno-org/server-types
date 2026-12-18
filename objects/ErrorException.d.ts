@@ -1,5 +1,10 @@
 import {java, org} from '../types';
 
+/**
+ * ErrorException
+ * 
+ * Exception caused by a generic error on the platform, presents the details of the error intuitively in the logs.
+*/
 interface ErrorException {
 	addSuppressed: {
 		(arg0: java.lang.Throwable): void;

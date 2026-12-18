@@ -2,6 +2,11 @@ import {java, org} from '../types';
 import Values from './Values';
 import File from './File';
 
+/**
+ * RemoteResponse
+ * 
+ * Object that contains the details of the response obtained through the remote connection, when using the Remote resource.
+*/
 interface RemoteResponse {
 	bytes: {
 		(): byte[];
@@ -13,6 +18,11 @@ interface RemoteResponse {
 		(): string;
 	}
 	dataSent: {
+		/**
+		 * Gets the data that was sent over the remote connection.
+		 *
+		 * @returns All data that was sent.
+		 */
 		(): Values;
 		(dataSent: Values): org.netuno.psamata.net.Remote$Response;
 	}
@@ -23,6 +33,11 @@ interface RemoteResponse {
 		(): File;
 	}
 	formDataSent: {
+		/**
+		 * Gets the data that was sent over the remote connection.
+		 *
+		 * @returns All data that was sent.
+		 */
 		(): Values;
 		(dataSent: Values): org.netuno.psamata.net.Remote$Response;
 	}
@@ -36,6 +51,11 @@ interface RemoteResponse {
 		(): string;
 	}
 	getDataSent: {
+		/**
+		 * Gets the data that was sent over the remote connection.
+		 *
+		 * @returns All data that was sent.
+		 */
 		(): Values;
 	}
 	getError: {
@@ -45,24 +65,49 @@ interface RemoteResponse {
 		(): File;
 	}
 	getFormDataSent: {
+		/**
+		 * Gets the data that was sent over the remote connection.
+		 *
+		 * @returns All data that was sent.
+		 */
 		(): Values;
 	}
 	getHeader: {
 		(): Values;
 	}
 	getHost: {
+		/**
+		 * Get the host address.
+		 *
+		 * @returns The server name.
+		 */
 		(): string;
 	}
 	getJSON: {
 		(): Values;
 	}
 	getMethod: {
+		/**
+		 * Gets the code of the HTTP method used for the remote connection.
+		 *
+		 * @returns HTTP method code that was submitted.
+		 */
 		(): string;
 	}
 	getQSSent: {
+		/**
+		 * Gets the parameters of the query string that was sent on the remote connection.
+		 *
+		 * @returns All query string parameters that were sent.
+		 */
 		(): Values;
 	}
 	getQueryStringSent: {
+		/**
+		 * Gets the parameters of the query string that was sent on the remote connection.
+		 *
+		 * @returns All query string parameters that were sent.
+		 */
 		(): Values;
 	}
 	getStatusCode: {
@@ -78,6 +123,11 @@ interface RemoteResponse {
 		(): Values;
 	}
 	host: {
+		/**
+		 * Get the host address.
+		 *
+		 * @returns The server name.
+		 */
 		(): string;
 		(host: string): org.netuno.psamata.net.Remote$Response;
 	}
@@ -100,17 +150,38 @@ interface RemoteResponse {
 		(): Values;
 	}
 	method: {
+		/**
+		 * Gets the code of the HTTP method used for the remote connection.
+		 *
+		 * @returns HTTP method code that was submitted.
+		 */
 		(): string;
+		/**
+		 * Defines the HTTP method code that was used for the remote connection.
+		 *
+		 * @param method - HTTP method code.
+		 * @returns Remote connection submission response.
+		 */
 		(method: string): RemoteResponse;
 	}
 	ok: {
 		(): boolean;
 	}
 	qsSent: {
+		/**
+		 * Gets the parameters of the query string that was sent on the remote connection.
+		 *
+		 * @returns All query string parameters that were sent.
+		 */
 		(): Values;
 		(qsSent: Values): org.netuno.psamata.net.Remote$Response;
 	}
 	queryStringSent: {
+		/**
+		 * Gets the parameters of the query string that was sent on the remote connection.
+		 *
+		 * @returns All query string parameters that were sent.
+		 */
 		(): Values;
 		(qs: Values): org.netuno.psamata.net.Remote$Response;
 	}
@@ -136,6 +207,12 @@ interface RemoteResponse {
 		(host: string): org.netuno.psamata.net.Remote$Response;
 	}
 	setMethod: {
+		/**
+		 * Defines the HTTP method code that was used for the remote connection.
+		 *
+		 * @param method - HTTP method code.
+		 * @returns Remote connection submission response.
+		 */
 		(method: string): RemoteResponse;
 	}
 	setQSSent: {

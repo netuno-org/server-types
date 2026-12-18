@@ -1,36 +1,41 @@
 import {} from '../types';
 import Values from './Values';
 
+/**
+ * DBSearchResult
+ * 
+ * Result of the research carried out on the database.
+*/
 interface DBSearchResult {
 	getFullTotal: {
-		(): int;
+		(): long;
 	}
 	getLength: {
-		(): int;
+		(): long;
 	}
 	getOffset: {
-		(): int;
+		(): long;
 	}
 	getResults: {
 		(): Values[];
 	}
 	getTotal: {
-		(): int;
+		(): long;
 	}
 	setFullTotal: {
-		(fullTotal: int): DBSearchResult;
+		(fullTotal: long): DBSearchResult;
 	}
 	setLength: {
-		(length: int): DBSearchResult;
+		(length: long): DBSearchResult;
 	}
 	setOffset: {
-		(offset: int): DBSearchResult;
+		(offset: long): DBSearchResult;
 	}
 	setResults: {
 		(results: Values[]): DBSearchResult;
 	}
 	setTotal: {
-		(total: int): DBSearchResult;
+		(total: long): DBSearchResult;
 	}
 }
 export default DBSearchResult;

@@ -1,6 +1,7 @@
 export { default as _service } from './resources/service';
 export { default as _dataItem } from './resources/dataItem';
 export { default as _ai } from './resources/ai';
+export { default as _altcha } from './resources/altcha';
 export { default as _app } from './resources/app';
 export { default as _auth } from './resources/auth';
 export { default as _cors } from './resources/cors';
