@@ -12,7 +12,6 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment: npm-publish
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v7
@@ -24,4 +23,4 @@ jobs:
           package-manager-cache: false
 
       - name: Publish to NPM
-        run: npm stage publish --provenance --access public
+        run: npm stage publish --access public
