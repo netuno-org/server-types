@@ -1,3 +1,7 @@
+# 1.5.1 / 2026-12-18
+
+GitHub Actions integration for publishing.
+
 # 1.5.0 / 2026-12-18
 
 All sources are up to date, and source documentation included.
