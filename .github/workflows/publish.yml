@@ -3,7 +3,7 @@ name: Publish Package
 on:
   push:
     tags:
-    - 'v*'
+      - 'v*'
 
 permissions:
   id-token: write
@@ -12,14 +12,17 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: npm-publish
     steps:
-    - uses: actions/checkout@v6
+      - name: Checkout Repo
+        uses: actions/checkout@v7
 
-    - uses: actions/setup-node@v6
-      with:
-          node-version: '24.x'
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.x'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
-    - name: Upgrade npm for OIDC support
-      run: npm install --global npm@^11.5.1
-
-    - run: npm publish --access public
+      - name: Publish to NPM
+        run: npm stage publish --provenance --access public
