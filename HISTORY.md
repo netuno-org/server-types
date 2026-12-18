@@ -1,3 +1,7 @@
+# 1.5.0 / 2026-12-18
+
+All sources are up to date, and source documentation included.
+
 # 1.4.4 / 2026-08-19
 
 All sources are up to date.
