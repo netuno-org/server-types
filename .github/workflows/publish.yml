@@ -23,6 +23,4 @@ jobs:
     - name: Upgrade npm for OIDC support
       run: npm install --global npm@^11.5.1
 
-    - run: npm ci
-
     - run: npm publish --access public
