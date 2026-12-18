@@ -19,8 +19,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '26.x'
+          node-version: 26.x
+          registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
       - name: Publish to NPM
-        run: npm stage publish --access public
+        run: npm stage publish --provenance --access public
